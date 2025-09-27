@@ -1,0 +1,266 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0A0A0F;
+    color: #E0E0E0;
+    min-height: 100vh;
+    display: flex;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 1.5rem; /* More rounded container */
+    overflow: hidden;
+    margin: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Soft shadow for depth */
+}
+
+.sidebar {
+    width: 25%;
+    background-color: #1A1A2E;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    font-weight: 600; /* Semi-bold */
+    margin-bottom: 1.5rem;
+    color: #00D9FF; /* Accent color for title */
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.75rem;
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #9B59B6 #1A1A2E; /* Thumb and Track color */
+}
+
+/* Webkit Scrollbar */
+.chat-history::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+    background: #1A1A2E;
+    border-radius: 10px;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+    background-color: #9B59B6;
+    border-radius: 10px;
+    border: 2px solid #1A1A2E;
+}
+
+.chat-history div {
+    background-color: #2A2A4A; /* Darker, more purple hue for chat history item */
+    padding: 0.8rem;
+    border-radius: 0.75rem; /* More rounded */
+    margin-bottom: 0.75rem; /* Increased spacing */
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+.chat-history div:hover {
+    background-color: #3A3A5A; /* Lighter on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+.chat-history p {
+    margin: 0;
+}
+
+.chat-history p:first-child {
+    font-size: 0.8rem; /* Slightly smaller text */
+    color: #A0A0B0; /* Softer gray */
+}
+
+.chat-history p:last-child {
+    font-size: 0.95rem; /* Slightly smaller text */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500; /* Medium weight */
+}
+
+.main-chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #0A0A0F;
+    position: relative;
+}
+
+.lumi-logo-background {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.lumi-logo-background h1 {
+    font-size: 8rem; /* Larger text */
+    font-weight: 800; /* Extra bold */
+    opacity: 0.15; /* More subtle */
+    background-image: linear-gradient(to right, #00D9FF, #9B59B6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.3); /* Subtle glow */
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.75rem; /* Spacing between messages */
+}
+
+.chat-bubble {
+    padding: 0.9rem 1.2rem; /* More padding */
+    border-radius: 1.2rem; /* Much more rounded */
+    max-width: 70%; /* Slightly less wide */
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Prominent shadow */
+    line-height: 1.4; /* Better readability */
+}
+
+.chat-bubble.user {
+    align-self: flex-end;
+    background-image: linear-gradient(to right, #3B82F6, #9B59B6); /* from-blue-500 to-purple-500 */
+}
+
+.chat-bubble.ai {
+    align-self: flex-start;
+    background-image: linear-gradient(to right, #800080, #00D9FF); /* from-purple-700 to-blue-700 */
+}
+
+.input-area {
+    background-color: #1A1A2E;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+#user-input {
+    flex: 1;
+    padding: 0.9rem 1.2rem; /* More padding */
+    border-radius: 1.5rem; /* Very rounded */
+    background-color: #2A2A4A; /* Darker input field */
+    color: #E0E0E0;
+    margin-right: 1rem;
+    outline: none;
+    border: none; /* Remove border */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+#user-input:focus {
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 0 2px #00D9FF; /* Accent glow on focus */
+}
+
+.input-area button {
+    font-weight: 600; /* Semi-bold */
+    padding: 0.9rem 1.8rem;
+    border-radius: 1.5rem; /* Very rounded */
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.05em; /* Slight letter spacing */
+}
+
+.input-area button:hover {
+    transform: translateY(-3px) scale(1.02); /* More pronounced lift */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); /* Stronger shadow on hover */
+}
+
+/* Specific button gradients */
+#send-button {
+    background-image: linear-gradient(to right, #2563EB, #9B59B6); 
+}
+
+#send-button:hover {
+    background-image: linear-gradient(to right, #1D4ED8, #8B5CF6);
+}
+
+#mix-button {
+    background-image: linear-gradient(to right, #9B59B6, #00D9FF); /* Purple to Cyan */
+    margin-left: 0.75rem;
+}
+
+#mix-button:hover {
+    background-image: linear-gradient(to right, #8B5CF6, #00BFFF); /* Lighter on hover */
+}
+
+/* Mix mode active state for button */
+#mix-button.active-mix-mode {
+    background-image: linear-gradient(to right, #00D9FF, #9B59B6); /* Cyan to Purple when active */
+    box-shadow: 0 0 15px #00D9FF; /* Glowing effect */
+}
+
+#mix-button.listening {
+    background-image: linear-gradient(to right, #FFA500, #FFD700); /* Orange/Gold when listening */
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.7);
+}
+
+
+.right-panel {
+    width: 20%;
+    background-color: #1A1A2E;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+.right-panel h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #00D9FF; /* Accent color for title */
+}
+
+.right-panel p {
+    font-size: 1rem; /* Slightly smaller text for balance */
+    margin-bottom: 1.5rem;
+    color: #B0B0C0; /* Softer text */
+}
+
+.panel-button {
+    background-color: #2A2A4A; /* Darker, more purple hue */
+    color: white;
+    font-weight: 600;
+    padding: 0.9rem 1.8rem;
+    border-radius: 1.5rem;
+    width: 90%; /* Slightly narrower for better look */
+    margin-bottom: 0.75rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.05em;
+}
+
+.panel-button:hover {
+    background-color: #3A3A5A; /* Lighter on hover */
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+

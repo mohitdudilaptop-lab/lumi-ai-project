@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMI AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar (Left) -->
+        <aside class="sidebar">
+            <h2>Chat History</h2>
+            <div id="chat-history" class="chat-history">
+                <!-- Chat history items will be dynamically added here -->
+            </div>
+        </aside>
+
+        <!-- Main Chat Area (Center) -->
+        <main class="main-chat-area">
+            <div class="lumi-logo-background">
+                <h1>LUMI</h1>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <!-- Chat bubbles will be dynamically added here -->
+            </div>
+
+            <!-- Input Area (Bottom) -->
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Type your message...">
+                <button id="send-button">Send</button>
+                <button id="mix-button">🎙 MIX</button>
+            </div>
+        </main>
+
+        <!-- Right Panel (User Info + About/Help) -->
+        <aside class="right-panel">
+            <h2>User Info</h2>
+            <p>Username: Mohit Dudi</p>
+            <button class="panel-button">About</button>
+            <button class="panel-button">Help</button>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
